@@ -1,3 +1,6 @@
+# YouTube video presentation
+https://www.youtube.com/watch?v=UyONVTZz9tM&t=31s
+
 # Tracking at Scale: Has Cookie Syncing Decreased Since 2016?
 
 Final project for Privacy and Censorship by Max Santomauro.
