@@ -1,0 +1,47 @@
+
+## Part A: federated averaging
+
+| Setup | Test accuracy |
+| :--- | --: |
+| Server holds every record (centralized) | 0.870 |
+| One phone training alone (average of 10) | 0.564 |
+| One phone alone, worst / best | 0.458 / 0.865 |
+| FedAvg, all phones, after 20 rounds | 0.860 |
+| FedAvg, half the phones each round | 0.863 |
+
+FedAvg accuracy by round: 0.54, 0.59, 0.64, 0.74, 0.80, 0.81, 0.82, 0.83, 0.84, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.86, 0.86, 0.86, 0.86
+
+## Part B: what one update leaks
+
+One update from one record:
+
+- the record:        slept 6.0 h, walked 16.0k steps, resting heart rate 59, 4.3 h of screen time
+- what server saw:   slept 6.0 h, walked 16.0k steps, resting heart rate 59, 4.3 h of screen time
+
+| Records per update | Mean error of best match | Recovered to within 0.01 |
+| --: | --: | --: |
+| 1 | 0.000 | 100% |
+| 2 | 0.551 | 0% |
+| 4 | 0.222 | 0% |
+| 8 | 0.185 | 0% |
+| 16 | 2.608 | 0% |
+
+## Part C: defenses and what they cost
+
+Clip to length 1, then add noise, to a one-record update:
+
+| Noise sigma | Mean reconstruction error | FedAvg accuracy with this noise on every update |
+| --: | --: | --: |
+| 0.0 | 0.000 | 0.863 |
+| 0.01 | 0.021 | 0.863 |
+| 0.05 | 0.093 | 0.865 |
+| 0.1 | 0.199 | 0.870 |
+| 0.5 | 2.307 | 0.845 |
+
+Secure aggregation, ten phones, one record each:
+
+- largest difference between the masked sum and the true sum: 1.42e-14
+- error reconstructing phone 0 from its masked update alone: 1.672
+- error reconstructing phone 0 from its update without masking: 0.000
+
+wrote results.json
