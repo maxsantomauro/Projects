@@ -1,0 +1,27 @@
+## A. How unique are people? (the voter roll)
+
+| quasi-identifier | unique |
+| :--- | --: |
+| zip | 0.0% |
+| sex | 0.0% |
+| dob | 28.1% |
+| zip + sex | 0.0% |
+| dob + sex | 52.8% |
+| zip + dob | 85.5% |
+| zip + dob + sex | 92.6% |
+
+## B. The linkage attack (hospital release joined to the voter roll)
+
+Of 2000 patients: 1303 re-identified correctly, 41 wrongly, 656 not matched.
+
+## C. Generalization and suppression: k-anonymity, and what still leaks
+
+| level | suppress below | records kept | k | re-identified | diagnosis disclosed (homogeneity) |
+| --: | --: | --: | --: | --: | --: |
+| 0 | 1 | 2000 | 1 | 1303 | 99.6% |
+| 1 | 1 | 2000 | 1 | 0 | 18.2% |
+| 1 | 2 | 1761 | 2 | 0 | 7.1% |
+| 1 | 5 | 307 | 5 | 0 | 1.6% |
+| 2 | 1 | 2000 | 53 | 0 | 0.0% |
+
+wrote results.json

@@ -1,0 +1,58 @@
+{
+ "uniqueness": {
+  "zip": 0.0,
+  "sex": 0.0,
+  "dob": 0.28143648383062353,
+  "zip+sex": 0.0,
+  "dob+sex": 0.5279256744684653,
+  "zip+dob": 0.8549937466499911,
+  "zip+dob+sex": 0.9258174021797392
+ },
+ "link": {
+  "right": 1303,
+  "wrong": 41,
+  "total": 2000
+ },
+ "levels": [
+  {
+   "level": 0,
+   "suppress_below": 1,
+   "kept": 2000,
+   "k": 1,
+   "reidentified": 1303,
+   "homogeneity": 0.996
+  },
+  {
+   "level": 1,
+   "suppress_below": 1,
+   "kept": 2000,
+   "k": 1,
+   "reidentified": 0,
+   "homogeneity": 0.182
+  },
+  {
+   "level": 1,
+   "suppress_below": 2,
+   "kept": 1761,
+   "k": 2,
+   "reidentified": 0,
+   "homogeneity": 0.0709823963657013
+  },
+  {
+   "level": 1,
+   "suppress_below": 5,
+   "kept": 307,
+   "k": 5,
+   "reidentified": 0,
+   "homogeneity": 0.016286644951140065
+  },
+  {
+   "level": 2,
+   "suppress_below": 1,
+   "kept": 2000,
+   "k": 53,
+   "reidentified": 0,
+   "homogeneity": 0.0
+  }
+ ]
+}
