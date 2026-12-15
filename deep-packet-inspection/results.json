@@ -1,0 +1,208 @@
+{
+ "corpus": {
+  "records": 600,
+  "sites": 40,
+  "addresses": 22,
+  "shared_addresses": {
+   "203.0.113.10": 12,
+   "198.51.100.20": 8
+  },
+  "plain_http": 74,
+  "no_lookup_seen": 73,
+  "already_ech": 31,
+  "targeted": 42
+ },
+ "filters": {
+  "DNS": {
+   "targeted_blocked": 39,
+   "targeted_missed": 3,
+   "innocent_blocked": 0,
+   "innocent_sites_hit": 0,
+   "collateral": {},
+   "bytes_per_record": 19.5,
+   "us_per_record": 0.443
+  },
+  "IP": {
+   "targeted_blocked": 42,
+   "targeted_missed": 0,
+   "innocent_blocked": 200,
+   "innocent_sites_hit": 18,
+   "collateral": {
+    "weather-now.example": 28,
+    "photo-share.example": 26,
+    "music-stream.example": 26,
+    "school-portal.example": 21,
+    "bus-times.example": 19,
+    "recipe-box.example": 17,
+    "city-library.example": 11,
+    "jobs-board.example": 8,
+    "open-courseware.example": 7,
+    "math-tutor.example": 7,
+    "tax-help.example": 7,
+    "farm-market.example": 6,
+    "clinic-booking.example": 5,
+    "chess-club.example": 4,
+    "pet-rescue.example": 3,
+    "bike-shop.example": 3,
+    "car-parts.example": 1,
+    "dentist-office.example": 1
+   },
+   "bytes_per_record": 4.0,
+   "us_per_record": 0.039
+  },
+  "SNI": {
+   "targeted_blocked": 27,
+   "targeted_missed": 15,
+   "innocent_blocked": 0,
+   "innocent_sites_hit": 0,
+   "collateral": {},
+   "bytes_per_record": 384.3,
+   "us_per_record": 0.441
+  },
+  "keyword": {
+   "targeted_blocked": 7,
+   "targeted_missed": 35,
+   "innocent_blocked": 23,
+   "innocent_sites_hit": 5,
+   "collateral": {
+    "daily-herald.example": 6,
+    "city-history.example": 5,
+    "ministry-info.example": 5,
+    "forum-hub.example": 4,
+    "wiki-encyclopedia.example": 3
+   },
+   "bytes_per_record": 801.2,
+   "us_per_record": 1.979
+  }
+ },
+ "evasion": {
+  "none": {
+   "DNS": 0.9285714285714286,
+   "IP": 1.0,
+   "SNI": 0.6428571428571429,
+   "keyword": 0.16666666666666666,
+   "any": 1.0
+  },
+  "hide_sni": {
+   "DNS": 0.9285714285714286,
+   "IP": 1.0,
+   "SNI": 0.35714285714285715,
+   "keyword": 0.16666666666666666,
+   "any": 1.0
+  },
+  "use_doh": {
+   "DNS": 0.0,
+   "IP": 1.0,
+   "SNI": 0.6428571428571429,
+   "keyword": 0.16666666666666666,
+   "any": 1.0
+  },
+  "via_proxy": {
+   "DNS": 0.0,
+   "IP": 0.0,
+   "SNI": 0.0,
+   "keyword": 0.0,
+   "any": 0.0
+  },
+  "hide_sni + use_doh": {
+   "DNS": 0.0,
+   "IP": 1.0,
+   "SNI": 0.35714285714285715,
+   "keyword": 0.16666666666666666,
+   "any": 1.0
+  }
+ },
+ "escalate": {
+  "ECH wherever the provider offers it; censor adds the ECH public name to its SNI list": {
+   "targeted_blocked": 27,
+   "targeted_missed": 15,
+   "innocent_blocked": 31,
+   "innocent_sites_hit": 10,
+   "collateral": {
+    "weather-now.example": 7,
+    "school-portal.example": 6,
+    "recipe-box.example": 4,
+    "jobs-board.example": 4,
+    "clinic-booking.example": 3,
+    "photo-share.example": 2,
+    "city-library.example": 2,
+    "music-stream.example": 1,
+    "pet-rescue.example": 1,
+    "bike-shop.example": 1
+   },
+   "innocent_added": 31
+  },
+  "DNS over HTTPS; censor switches from DNS to address blocking": {
+   "targeted_blocked": 42,
+   "targeted_missed": 0,
+   "innocent_blocked": 200,
+   "innocent_sites_hit": 18,
+   "collateral": {
+    "weather-now.example": 28,
+    "photo-share.example": 26,
+    "music-stream.example": 26,
+    "school-portal.example": 21,
+    "bus-times.example": 19,
+    "recipe-box.example": 17,
+    "city-library.example": 11,
+    "jobs-board.example": 8,
+    "open-courseware.example": 7,
+    "math-tutor.example": 7,
+    "tax-help.example": 7,
+    "farm-market.example": 6,
+    "clinic-booking.example": 5,
+    "chess-club.example": 4,
+    "pet-rescue.example": 3,
+    "bike-shop.example": 3,
+    "car-parts.example": 1,
+    "dentist-office.example": 1
+   },
+   "innocent_added": 200
+  },
+  "a proxy, also used by 10% of innocent visits; censor adds the proxy's address": {
+   "targeted_blocked": 42,
+   "targeted_missed": 0,
+   "innocent_blocked": 238,
+   "innocent_sites_hit": 36,
+   "collateral": {
+    "weather-now.example": 28,
+    "photo-share.example": 26,
+    "music-stream.example": 26,
+    "school-portal.example": 21,
+    "bus-times.example": 19,
+    "recipe-box.example": 17,
+    "city-library.example": 11,
+    "jobs-board.example": 8,
+    "open-courseware.example": 7,
+    "math-tutor.example": 7,
+    "tax-help.example": 7,
+    "farm-market.example": 6,
+    "clinic-booking.example": 5,
+    "social-feed.example": 5,
+    "video-site.example": 5,
+    "bank-online.example": 4,
+    "wiki-encyclopedia.example": 4,
+    "chess-club.example": 4,
+    "pet-rescue.example": 3,
+    "search-engine.example": 3,
+    "bike-shop.example": 3,
+    "forum-hub.example": 2,
+    "mail-host.example": 2,
+    "shop-mall.example": 2,
+    "cloud-drive.example": 2,
+    "sports-scores.example": 1,
+    "translate-tool.example": 1,
+    "ministry-info.example": 1,
+    "hospital-portal.example": 1,
+    "podcast-feed.example": 1,
+    "game-store.example": 1,
+    "daily-herald.example": 1,
+    "car-parts.example": 1,
+    "dating-app.example": 1,
+    "dentist-office.example": 1,
+    "maps-app.example": 1
+   },
+   "innocent_added": 62
+  }
+ }
+}
